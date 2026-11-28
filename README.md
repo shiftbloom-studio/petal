@@ -178,7 +178,7 @@ it as Markdown.
 
 ## Run it yourself
 
-You need Node.js 24 or newer and [pnpm](https://pnpm.io), at the version pinned in
+You need Node.js 26 or newer and [pnpm](https://pnpm.io), at the version pinned in
 `package.json`.
 
 ```bash

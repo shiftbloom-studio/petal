@@ -11,7 +11,7 @@ fits together, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Setup
 
-Requirements: Node.js 24 or newer (`.node-version`) and pnpm, at the version pinned in
+Requirements: Node.js 26 or newer (`.node-version`) and pnpm, at the version pinned in
 `package.json` under `packageManager`.
 
 ```bash
