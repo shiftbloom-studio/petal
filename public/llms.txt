@@ -7,7 +7,7 @@
 - Overlay link: `https://petal.shiftbloom.studio/chat/<channel>`, made on the start page from a channel name.
 - Used as: a browser source in OBS Studio, Streamlabs Desktop or any streaming software that can show a web page. The page is transparent.
 - Emotes: Twitch, 7TV, BetterTTV (BTTV), FrankerFaceZ (FFZ). Badges: the same, plus FFZ:AP and Chatterino. Name paints: 7TV.
-- License: GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later).
+- License: MIT License (MIT).
 - Made by: shiftbloom studio (https://shiftbloom.studio). Forked from ChatIS by IS2511.
 - Not affiliated with or endorsed by Twitch, 7TV, BetterTTV, FrankerFaceZ or Chatterino.
 - Overlay pages show the chat of a channel and are not for crawlers: automated clients get a 403 there. Read this file or the start page instead.

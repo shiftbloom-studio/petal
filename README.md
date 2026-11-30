@@ -22,7 +22,7 @@
 
 <p align="center">
   <a href="https://github.com/shiftbloom-studio/petal/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/shiftbloom-studio/petal/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="License: AGPL-3.0-or-later" src="https://img.shields.io/badge/license-AGPL--3.0--or--later-blue"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
 Petal turns your Twitch chat into a transparent browser source for OBS. Type your channel, copy
@@ -46,7 +46,7 @@ to see.
 - **Private by design.** Chat is read anonymously and read-only. What passes through
   Petal's relay is written to a log that is deleted after 7 days. No cookies, no ads, no analytics of visitors. The
   only thing kept in your browser is your choice of theme, and only once you make one.
-- **Free and open source.** AGPL-3.0-or-later, made and hosted by
+- **Free and open source.** MIT, made and hosted by
   [shiftbloom studio](https://shiftbloom.studio), an open digital studio in Hamburg.
 
 |                    | Twitch | 7TV    | BTTV    | FFZ | FFZ:AP | Chatterino | Chatterino Homies |
@@ -143,7 +143,7 @@ The relay, the gateway, their limits and what is held where are described in
 
 **Is Petal free?**
 Yes. It costs nothing, shows no ads and needs no account. The source code is public under the
-GNU Affero General Public License, version 3 or later.
+MIT License.
 
 **Do I have to log in with Twitch?**
 No. Petal reads chat anonymously and read-only. It never asks for your Twitch login, a token or
@@ -214,9 +214,8 @@ issue.
 
 ## License and credits
 
-Petal is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE). If you
-run a modified version as a network service, the AGPL requires you to offer its source code to
-its users.
+Petal is licensed under the [MIT License](LICENSE). If you
+run a modified version, keep the copyright and license notice with it.
 
 - Started from [ChatIS](https://github.com/IS2511/ChatIS) by IS2511.
 - [Clash Display and General Sans](https://www.fontshare.com) by the Indian Type Foundry, under

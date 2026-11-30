@@ -82,9 +82,9 @@ export const site = {
     repository,
     readme: "https://raw.githubusercontent.com/shiftbloom-studio/petal/main/README.md",
     license: {
-        name: "GNU Affero General Public License v3.0 or later",
-        spdx: "AGPL-3.0-or-later",
-        url: "https://www.gnu.org/licenses/agpl-3.0.html",
+        name: "MIT License",
+        spdx: "MIT",
+        url: "https://opensource.org/licenses/MIT",
     },
     /** The day the facts in this module last changed. Sitemap and structured data carry it. */
     updated: "2026-09-30",
@@ -140,7 +140,7 @@ export const features: readonly string[] = [
     "Messages removed by moderators, timeouts and bans disappear from the overlay",
     "Anonymous and read-only: no Twitch login, no token, no account",
     "Every connection reconnects on its own, and the overlay falls back to Twitch directly if Petal's relay is unreachable",
-    "Free and open source under the AGPL",
+    "Free and open source under the MIT License",
 ];
 
 export type Question = {
@@ -162,7 +162,7 @@ export const questions: readonly Question[] = [
     },
     {
         question: "Is Petal free?",
-        answer: "Yes. Petal costs nothing, shows no ads and needs no account. Its source code is public under the GNU Affero General Public License, version 3 or later.",
+        answer: "Yes. Petal costs nothing, shows no ads and needs no account. Its source code is public under the MIT License.",
         link: { label: "Source on GitHub", href: repository },
     },
     {
