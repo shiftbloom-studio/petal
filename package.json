@@ -16,7 +16,7 @@
   ],
   "private": true,
   "type": "module",
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "scripts": {
     "dev": "node scripts/fontshare.ts && vite dev",
     "build": "node scripts/fontshare.ts && vite build",
