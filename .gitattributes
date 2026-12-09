@@ -1,0 +1,3 @@
+# Check out text files with LF on every platform. Biome and the tests compare against LF, so
+# a CRLF checkout (core.autocrlf=true on Windows) fails `pnpm check`.
+* text=auto eol=lf
