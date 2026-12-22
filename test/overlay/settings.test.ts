@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import {
     DEFAULT_SETTINGS,
+    isMessageShown,
     type OverlaySettings,
     parseSettings,
 } from "../../src/lib/overlay/settings";
@@ -35,6 +36,8 @@ describe("parseSettings", () => {
             ["size=3&size=2", { size: 3 }],
             ["gifs=0&giflinks=true", { gifs: false, giflinks: true }],
             ["gifs=yes&giflinks=2", {}],
+            ["links=0", { links: false }],
+            ["links=no", {}],
             ["ignore=b_bot&ignore=@A_Bot,,bad-name", { ignore: ["a_bot", "b_bot"] }],
             ["custom=Comic+Sans+MS", { custom: "Comic Sans MS" }],
             ["size=4&emotes=1.5&stroke=-1&shadow=9&font=comic&fade=601", {}],
@@ -49,5 +52,47 @@ describe("parseSettings", () => {
             const settings = parseSettings(new URLSearchParams(query));
             assert.deepEqual(settings, { ...DEFAULT_SETTINGS, ...change }, query);
         }
+    });
+});
+
+describe("isMessageShown", () => {
+    const shown = (text: string, query: string) =>
+        isMessageShown(
+            { login: "someone", text, badgeRefs: [] },
+            parseSettings(new URLSearchParams(query)),
+        );
+
+    it("hides messages with a link for links=0 only", () => {
+        const links = [
+            "https://example.com",
+            "look:HTTP://example.museum",
+            "www.example.museum",
+            "follow twitch.tv/someone",
+            "discord.gg/abc123",
+            "(youtu.be/abc)",
+            "cheap viewers on Example.com!",
+            "buy at shop.example.co.uk.",
+            "example.museum:8080/a",
+            "https://media.giphy.com/media/abc/giphy.gif",
+        ];
+        for (const text of links) {
+            assert.equal(shown(text, "links=0"), false, text);
+            assert.equal(shown(text, "links=0&giflinks=1"), false, text);
+            assert.equal(shown(text, ""), true, text);
+            assert.equal(shown(text, "giflinks=1"), true, text);
+        }
+        const plain = [
+            "hello there",
+            "[GIF]",
+            "wait...what",
+            "ok.it works",
+            "patch 1.5/2.0 at 10.30",
+            "and/or e.g. a.m./p.m.",
+            "node.js is fine",
+            "example.community",
+            "mail me@example.com",
+            "https://",
+        ];
+        for (const text of plain) assert.equal(shown(text, "links=0"), true, text);
     });
 });

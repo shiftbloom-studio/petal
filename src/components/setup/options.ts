@@ -45,6 +45,7 @@ export const MORE_OPTIONS = [
     "homies",
     "bots",
     "commands",
+    "links",
     "caps",
     "ignore",
 ] as const satisfies readonly (keyof OverlaySettings)[];

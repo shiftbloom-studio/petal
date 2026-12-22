@@ -150,6 +150,7 @@ a link without parameters shows the default look. Invalid values fall back to th
 | `badges`   | `1`      | Show badges                                                             |
 | `bots`     | `1`      | Show messages of well-known bots and of accounts with Twitch's bot badge |
 | `commands` | `1`      | Show messages that start with `!`                                       |
+| `links`    | `1`      | Show messages that contain a link; `0` also hides GIF links             |
 | `caps`     | `0`      | Small caps                                                              |
 | `ignore`   | none     | Logins whose messages are hidden, at most 20                            |
 | `custom`   | none     | Name of a font installed on the computer that shows the overlay; comes before `font`. Letters, digits, space, hyphen, underscore and dot, at most 40 characters; a name that breaks either rule is dropped whole |

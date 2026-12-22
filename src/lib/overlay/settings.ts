@@ -1,3 +1,5 @@
+import { hasLink } from "./links";
+
 /**
  * The look and the filters of the overlay, as they travel in the query string of an overlay
  * link. The start page writes them with `settingsQuery`, the overlay reads them with
@@ -28,6 +30,8 @@ export interface OverlaySettings {
     bots: boolean;
     /** Show messages that start with "!". */
     commands: boolean;
+    /** Show messages that contain a web address. Off wins over `giflinks`. */
+    links: boolean;
     /** Small caps. */
     caps: boolean;
     /**
@@ -77,6 +81,7 @@ export const DEFAULT_SETTINGS: OverlaySettings = {
     badges: true,
     bots: true,
     commands: true,
+    links: true,
     caps: false,
     ignore: [],
     custom: "",
@@ -145,6 +150,7 @@ export function parseSettings(params: URLSearchParams): OverlaySettings {
         badges: flag(params.get("badges"), DEFAULT_SETTINGS.badges),
         bots: flag(params.get("bots"), DEFAULT_SETTINGS.bots),
         commands: flag(params.get("commands"), DEFAULT_SETTINGS.commands),
+        links: flag(params.get("links"), DEFAULT_SETTINGS.links),
         caps: flag(params.get("caps"), DEFAULT_SETTINGS.caps),
         ignore: parseIgnoreList(params.getAll("ignore").join(",")),
         custom: parseCustomFont(params.get("custom") ?? ""),
@@ -181,6 +187,7 @@ export function settingsQuery(settings: OverlaySettings): string {
     add("badges", settings.badges);
     add("bots", settings.bots);
     add("commands", settings.commands);
+    add("links", settings.links);
     add("caps", settings.caps);
     if (settings.ignore.length > 0) pairs.push(`ignore=${settings.ignore.join(",")}`);
     // Sanitised here as well: a name that the overlay would drop has no place in the link.
@@ -271,5 +278,6 @@ export function isMessageShown(message: FilteredMessage, settings: OverlaySettin
     if (settings.ignore.includes(message.login.toLowerCase())) return false;
     if (!settings.bots && isBotMessage(message)) return false;
     if (!settings.commands && message.text.startsWith("!")) return false;
+    if (!settings.links && hasLink(message.text)) return false;
     return true;
 }

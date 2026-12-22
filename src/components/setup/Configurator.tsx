@@ -243,6 +243,12 @@ export default function Configurator(props: { setup: Setup }) {
                                 onChange={(value) => setup.set("commands", value)}
                             />
                             <Toggle
+                                label="Show messages with links"
+                                hint="Off hides the whole message, GIF links included."
+                                checked={settings().links}
+                                onChange={(value) => setup.set("links", value)}
+                            />
+                            <Toggle
                                 label="Small caps"
                                 hint="Lowercase letters become small capitals."
                                 checked={settings().caps}

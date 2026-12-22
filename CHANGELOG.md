@@ -2,6 +2,11 @@
 
 All notable changes to this project are listed here.
 
+## Unreleased
+
+### Added
+- `links=0` in the overlay link, or "Show messages with links" on the start page, hides chat messages that contain a link.
+
 ## 1.1.1 - 2026-12-17
 
 ### Changed
