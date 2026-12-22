@@ -96,6 +96,7 @@ shows the default look. Unknown and invalid values fall back to the default.
 | `badges`   | `1`, `0`                                       | `1`      | Show badges                                                |
 | `bots`     | `1`, `0`                                       | `1`      | Show messages of well-known bots                           |
 | `commands` | `1`, `0`                                       | `1`      | Show messages that start with `!`                          |
+| `links`    | `1`, `0`                                       | `1`      | Show messages that contain a link, see [How it works](#how-it-works) |
 | `caps`     | `1`, `0`                                       | `0`      | Small caps                                                 |
 | `ignore`   | Up to 20 logins, separated by commas           | none     | Hide the messages of these accounts                        |
 | `custom`   | A font name of up to 40 characters: letters, digits, space, hyphen, underscore, dot | none | A font installed on the computer that shows the overlay. It comes before `font`, which stays the fallback. Nothing is downloaded for it |
@@ -130,6 +131,12 @@ cache.
   67,108,864 total frame pixels. Invalid or unavailable images fall back to their original text.
   Leaving the visible overlay, fading out, moderation and removal cancel downloads and release
   image elements and blob URLs; final memory reclamation is managed by the browser.
+- **Links.** `links=0` hides every message that contains a web address, with or without `https://`.
+  Without it, common endings such as `.com`, `.gg` and `.tv` count, and any other ending when a
+  path follows, as in `youtu.be/abc`. Addresses written to get around a filter (`example dot com`)
+  still show. `links=0` wins over `giflinks=1`: a message with a GIF link is hidden too, because a
+  GIF that fails to load would put its address on screen. GIFs from Twitch's GIF keyboard are not
+  links and follow `gifs`.
 - **Chatterino Homies badges** are off by default. With `homies=1` and `badges` on, the browser
   loads their lists and images from `chatterinohomies.com`, `cdn.chatterinohomies.com` and
   `itzalex.github.io`.

@@ -28,6 +28,7 @@ describe("overlayUrl", () => {
             { badges: false },
             { bots: false },
             { commands: false },
+            { links: false },
             { caps: true },
             { ignore: ["some_bot"] },
             { custom: "Söhne Mono" },

@@ -428,6 +428,7 @@ The options travel in the query string of the overlay link, so they need no stor
 | `badges`   | `1`, `0`                             | `1`      | Show badges                                         |
 | `bots`     | `1`, `0`                             | `1`      | Show messages of well-known bots                    |
 | `commands` | `1`, `0`                             | `1`      | Show messages that start with `!`                   |
+| `links`    | `1`, `0`                             | `1`      | Show messages that contain a link                   |
 | `caps`     | `1`, `0`                             | `0`      | Small caps                                          |
 | `ignore`   | Up to 20 logins, separated by commas | none     | Hide the messages of these accounts                 |
 | `custom`   | Font name of up to 40 characters: letters, digits, space, hyphen, underscore, dot | none | A font installed on the computer that shows the overlay; comes before `font`. Anything else is dropped |
@@ -443,7 +444,7 @@ What operations need to know about them:
 
 - Every overlay page is rendered by the Worker, so the whole link, options included, is in the request log. `ignore` names accounts; the privacy policy says so.
 - With `homies=1`, the browser loads the badge lists from `chatterinohomies.com` and `itzalex.github.io` and the images from `cdn.chatterinohomies.com` and `itzalex.github.io`, directly and not through the gateway. It is off by default, and without it no request goes to any of them.
-- Native GIFs load from GIPHY by default (`gifs=0` disables them). Direct GIPHY and Tenor GIF links load only with `giflinks=1`. These browser requests bypass the gateway, omit credentials and referrers, reject redirects and disable HTTP caching. Only visible GIFs load; hidden or removed GIFs cancel downloads and release their blob URLs. See [GIF hosts and limits](../README.md#how-it-works).
+- Native GIFs load from GIPHY by default (`gifs=0` disables them). Direct GIPHY and Tenor GIF links load only with `giflinks=1`. These browser requests bypass the gateway, omit credentials and referrers, reject redirects and disable HTTP caching. Only visible GIFs load; hidden or removed GIFs cancel downloads and release their blob URLs. `links=0` hides messages with GIF links as well, so none of those load. See [GIF hosts and limits](../README.md#how-it-works).
 - `custom` names a font of the streamer's computer. Nothing is downloaded for it, and a font that is not installed falls back to `font`.
 - An option is never removed or given another meaning once it has shipped: the links are in OBS scenes.
 
