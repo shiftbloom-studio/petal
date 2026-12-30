@@ -5,12 +5,6 @@ export interface Option<Value> {
     label: string;
 }
 
-export const SIZES: readonly Option<OverlaySettings["size"]>[] = [
-    { value: 1, label: "Small" },
-    { value: 2, label: "Medium" },
-    { value: 3, label: "Large" },
-];
-
 export const STROKES: readonly Option<OverlaySettings["stroke"]>[] = [
     { value: 0, label: "Off" },
     { value: 1, label: "Thin" },

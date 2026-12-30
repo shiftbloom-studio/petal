@@ -1,16 +1,15 @@
 import { DEFAULT_SETTINGS, FONTS, type OverlaySettings, parseCustomFont } from "./settings";
 
-const TEXT_SCALE: Record<OverlaySettings["size"], number> = { 1: 1, 2: 1.5, 3: 2 };
 const EMOTE_SCALE: Record<OverlaySettings["emotes"], number> = { 1: 1, 2: 1.5, 3: 2 };
 
 /** Factor on everything that belongs to the text: font size, badges, spacing, shadows. */
 export function textScale(settings: OverlaySettings): number {
-    return TEXT_SCALE[settings.size];
+    return settings.size / 20;
 }
 
 /** Factor on the height of emotes: they grow with the text, and on top of that on their own. */
 export function emoteScale(settings: OverlaySettings): number {
-    return TEXT_SCALE[settings.size] * EMOTE_SCALE[settings.emotes];
+    return textScale(settings) * EMOTE_SCALE[settings.emotes];
 }
 
 /**

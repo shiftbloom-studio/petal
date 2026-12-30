@@ -1,6 +1,6 @@
 import { createEffect, createSignal, For, on, onCleanup, Show } from "solid-js";
 
-import { FONTS } from "~/lib/overlay/settings";
+import { FONTS, MAX_FONT_SIZE, MIN_FONT_SIZE } from "~/lib/overlay/settings";
 
 import Choice from "./Choice";
 import styles from "./Configurator.module.css";
@@ -8,7 +8,7 @@ import controls from "./controls.module.css";
 import { debounce } from "./debounce";
 import { MAX_FADE } from "./fade";
 import { describeIgnoreList } from "./ignore";
-import { countChanged, EMOTE_SIZES, MORE_OPTIONS, SHADOWS, SIZES, STROKES } from "./options";
+import { countChanged, EMOTE_SIZES, MORE_OPTIONS, SHADOWS, STROKES } from "./options";
 import PersonalLink from "./PersonalLink";
 import Preview from "./Preview";
 import type { Setup } from "./store";
@@ -40,13 +40,29 @@ export default function Configurator(props: { setup: Setup }) {
                 onSubmit={(event) => event.preventDefault()}
             >
                 <div class={`${styles.controls} ${controls.stack}`}>
-                    <Choice
-                        name="size"
-                        label="Size"
-                        options={SIZES}
-                        value={settings().size}
-                        onChange={(value) => setup.set("size", value)}
-                    />
+                    <div class={controls.field}>
+                        <label class={controls.label} for="setup-size">
+                            Font size
+                        </label>
+                        <div class={controls.measure}>
+                            <input
+                                id="setup-size"
+                                class={controls.range}
+                                type="range"
+                                name="size"
+                                min={MIN_FONT_SIZE}
+                                max={MAX_FONT_SIZE}
+                                value={settings().size}
+                                aria-valuetext={`${settings().size} pixels`}
+                                onInput={(event) =>
+                                    setup.set("size", event.currentTarget.valueAsNumber)
+                                }
+                            />
+                            <span class={controls.mono} aria-hidden="true">
+                                {settings().size} px
+                            </span>
+                        </div>
+                    </div>
                     <div class={controls.field}>
                         <label class={controls.label} for="setup-font">
                             Font

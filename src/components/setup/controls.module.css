@@ -106,6 +106,15 @@
     width: 7rem;
 }
 
+.range {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    margin: 0;
+    accent-color: var(--bloom);
+    cursor: pointer;
+}
+
 /* Radio buttons dressed as a row of segments. The real input lies invisibly on top of its
    segment, so clicks, arrow keys and form semantics stay the browser's. */
 .segments {

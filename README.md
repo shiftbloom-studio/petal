@@ -86,7 +86,7 @@ shows the default look. Unknown and invalid values fall back to the default.
 
 | Parameter  | Values                                         | Default  | Effect                                                     |
 | ---------- | ---------------------------------------------- | -------- | ---------------------------------------------------------- |
-| `size`     | `1`, `2`, `3`                                  | `1`      | Text size: small, medium, large                            |
+| `size`     | `12` to `64`                                   | `20`     | Font size in px. Legacy `1`, `2`, `3` mean 20, 30, 40 px     |
 | `font`     | `system`, `sans`, `display`, `mono`, `serif`, `alsina` | `system` | Font, served by Petal itself or a system font stack |
 | `stroke`   | `0` to `3`                                     | `0`      | Text outline: off, thin, medium, thick                     |
 | `shadow`   | `0` to `3`                                     | `1`      | Text shadow: off, small, medium, large                     |
