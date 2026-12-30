@@ -107,6 +107,9 @@
       "head_sampling_rate": 0.1,
       "persist": true
     },
+    "issue_detection": {
+      "enabled": true
+    },
     "issues": {
       "enabled": true
     }
