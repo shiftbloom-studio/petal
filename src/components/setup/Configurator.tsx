@@ -8,7 +8,7 @@ import controls from "./controls.module.css";
 import { debounce } from "./debounce";
 import { MAX_FADE } from "./fade";
 import { describeIgnoreList } from "./ignore";
-import { countChanged, EMOTE_SIZES, MORE_OPTIONS, SHADOWS, STROKES } from "./options";
+import { countChanged, EMOTE_SIZES, MORE_OPTIONS, SHADOWS, SIZES, STROKES } from "./options";
 import PersonalLink from "./PersonalLink";
 import Preview from "./Preview";
 import type { Setup } from "./store";
@@ -27,7 +27,8 @@ export default function Configurator(props: { setup: Setup }) {
     createEffect(on(setup.previewPath, (path) => updatePreview(path), { defer: true }));
     onCleanup(() => updatePreview.cancel());
 
-    const moreChanged = () => countChanged(settings(), MORE_OPTIONS);
+    const customSize = () => !SIZES.some((option) => option.value === settings().size);
+    const moreChanged = () => countChanged(settings(), MORE_OPTIONS) + Number(customSize());
 
     return (
         <>
@@ -40,29 +41,13 @@ export default function Configurator(props: { setup: Setup }) {
                 onSubmit={(event) => event.preventDefault()}
             >
                 <div class={`${styles.controls} ${controls.stack}`}>
-                    <div class={controls.field}>
-                        <label class={controls.label} for="setup-size">
-                            Font size
-                        </label>
-                        <div class={controls.measure}>
-                            <input
-                                id="setup-size"
-                                class={controls.range}
-                                type="range"
-                                name="size"
-                                min={MIN_FONT_SIZE}
-                                max={MAX_FONT_SIZE}
-                                value={settings().size}
-                                aria-valuetext={`${settings().size} pixels`}
-                                onInput={(event) =>
-                                    setup.set("size", event.currentTarget.valueAsNumber)
-                                }
-                            />
-                            <span class={controls.mono} aria-hidden="true">
-                                {settings().size} px
-                            </span>
-                        </div>
-                    </div>
+                    <Choice
+                        name="size"
+                        label={customSize() ? `Size (${settings().size} px)` : "Size"}
+                        options={SIZES}
+                        value={settings().size}
+                        onChange={(value) => setup.set("size", value)}
+                    />
                     <div class={controls.field}>
                         <label class={controls.label} for="setup-font">
                             Font
@@ -115,7 +100,7 @@ export default function Configurator(props: { setup: Setup }) {
                         <span class={styles.summaryNote}>
                             <Show
                                 when={moreChanged() > 0}
-                                fallback="Emotes, GIFs, motion, badges, filters"
+                                fallback="Custom size, emotes, GIFs, motion, badges, filters"
                             >
                                 {moreChanged()} changed
                             </Show>
@@ -123,6 +108,29 @@ export default function Configurator(props: { setup: Setup }) {
                     </summary>
                     <div class={styles.moreBody}>
                         <div class={controls.stack}>
+                            <div class={controls.field}>
+                                <label class={controls.label} for="setup-size">
+                                    Custom font size
+                                </label>
+                                <div class={controls.measure}>
+                                    <input
+                                        id="setup-size"
+                                        class={controls.range}
+                                        type="range"
+                                        name="custom-size"
+                                        min={MIN_FONT_SIZE}
+                                        max={MAX_FONT_SIZE}
+                                        value={settings().size}
+                                        aria-valuetext={`${settings().size} pixels`}
+                                        onInput={(event) =>
+                                            setup.set("size", event.currentTarget.valueAsNumber)
+                                        }
+                                    />
+                                    <span class={controls.mono} aria-hidden="true">
+                                        {settings().size} px
+                                    </span>
+                                </div>
+                            </div>
                             <div class={controls.field}>
                                 <label class={controls.label} for="setup-custom">
                                     Your own font

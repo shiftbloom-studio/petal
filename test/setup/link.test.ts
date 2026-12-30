@@ -16,6 +16,21 @@ describe("overlayUrl", () => {
         );
     });
 
+    it("keeps preset links and only writes pixels for a custom size", () => {
+        for (const [size, query] of [
+            [20, ""],
+            [30, "?size=2"],
+            [40, "?size=3"],
+            [27, "?size=27"],
+        ] as const) {
+            const url = new URL(
+                overlayUrl(PRODUCTION_ORIGIN, "preview", { ...DEFAULT_SETTINGS, size }),
+            );
+            assert.equal(url.search, query);
+            assert.equal(parseSettings(url.searchParams).size, size);
+        }
+    });
+
     it("carries each setting that differs, and the overlay reads it back as chosen", () => {
         const changes: Partial<OverlaySettings>[] = [
             { size: 27 },

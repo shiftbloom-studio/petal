@@ -1,9 +1,15 @@
-import { DEFAULT_SETTINGS, type OverlaySettings } from "../../lib/overlay/settings";
+import { DEFAULT_SETTINGS, FONT_SIZES, type OverlaySettings } from "../../lib/overlay/settings";
 
 export interface Option<Value> {
     value: Value;
     label: string;
 }
+
+export const SIZES: readonly Option<OverlaySettings["size"]>[] = [
+    { value: FONT_SIZES[0], label: "Small" },
+    { value: FONT_SIZES[1], label: "Medium" },
+    { value: FONT_SIZES[2], label: "Large" },
+];
 
 export const STROKES: readonly Option<OverlaySettings["stroke"]>[] = [
     { value: 0, label: "Off" },

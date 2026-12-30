@@ -69,9 +69,12 @@ export const FONTS: readonly { id: FontId; label: string; family: string }[] = [
     { id: "alsina", label: "Alsina", family: '"Alsina", system-ui, sans-serif' },
 ];
 
+// The order matches the original size=1, 2 and 3 links.
+export const FONT_SIZES: readonly [number, number, number] = [20, 30, 40];
+
 // The look of the overlay before it had settings, so links without parameters keep it.
 export const DEFAULT_SETTINGS: OverlaySettings = {
-    size: 20,
+    size: FONT_SIZES[0],
     font: "system",
     stroke: 0,
     shadow: 1,
@@ -129,10 +132,7 @@ function flag(value: string | null, fallback: boolean): boolean {
 
 function fontSize(value: string | null): number {
     const text = value?.trim() ?? "";
-    // Existing OBS links use the original Small, Medium and Large presets.
-    if (text === "1") return 20;
-    if (text === "2") return 30;
-    if (text === "3") return 40;
+    if (/^[123]$/.test(text)) return FONT_SIZES[Number(text) - 1] ?? DEFAULT_SETTINGS.size;
     const px = Number(text);
     return /^\d{2}$/.test(text) && px >= MIN_FONT_SIZE && px <= MAX_FONT_SIZE
         ? px
@@ -191,7 +191,9 @@ export function settingsQuery(settings: OverlaySettings): string {
         if (value === DEFAULT_SETTINGS[key]) return;
         pairs.push(`${parameter}=${typeof value === "boolean" ? Number(value) : value}`);
     };
-    add("size", settings.size);
+    const preset = FONT_SIZES.indexOf(settings.size);
+    if (preset < 0) add("size", settings.size);
+    else if (preset > 0) pairs.push(`size=${preset + 1}`);
     add("font", settings.font);
     add("stroke", settings.stroke);
     add("shadow", settings.shadow);
