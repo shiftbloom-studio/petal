@@ -2,7 +2,7 @@
     /* --chat-scale, --chat-font, --chat-fade, --emote-height and --badge-height come from
        ChatOverlay.tsx, which derives them from the settings of the overlay link. */
     --chat-font-size: calc(20px * var(--chat-scale));
-    /* One pixel at the smallest text size. Lengths are multiples of it, so that a larger size
+    /* One pixel at the default text size. Lengths are multiples of it, so that a larger size
        enlarges the overlay as a whole. */
     --px: calc(1px * var(--chat-scale));
 

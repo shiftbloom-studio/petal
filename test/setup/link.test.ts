@@ -16,9 +16,24 @@ describe("overlayUrl", () => {
         );
     });
 
+    it("keeps preset links and only writes pixels for a custom size", () => {
+        for (const [size, query] of [
+            [20, ""],
+            [30, "?size=2"],
+            [40, "?size=3"],
+            [27, "?size=27"],
+        ] as const) {
+            const url = new URL(
+                overlayUrl(PRODUCTION_ORIGIN, "preview", { ...DEFAULT_SETTINGS, size }),
+            );
+            assert.equal(url.search, query);
+            assert.equal(parseSettings(url.searchParams).size, size);
+        }
+    });
+
     it("carries each setting that differs, and the overlay reads it back as chosen", () => {
         const changes: Partial<OverlaySettings>[] = [
-            { size: 2 },
+            { size: 27 },
             { font: "alsina" },
             { stroke: 1 },
             { shadow: 0 },
@@ -52,10 +67,10 @@ describe("overlayUrl", () => {
 
     // The preview must show sample messages, never connect to a channel named "preview".
     it("previews the look on the page's own origin, in demo mode", () => {
-        const url = new URL(previewPath({ ...DEFAULT_SETTINGS, size: 3 }), PRODUCTION_ORIGIN);
+        const url = new URL(previewPath({ ...DEFAULT_SETTINGS, size: 35 }), PRODUCTION_ORIGIN);
         assert.equal(url.origin, PRODUCTION_ORIGIN);
         assert.equal(url.searchParams.get("demo"), "1");
-        assert.equal(parseSettings(url.searchParams).size, 3);
+        assert.equal(parseSettings(url.searchParams).size, 35);
         assert.equal(url.pathname, "/chat/preview");
     });
 
