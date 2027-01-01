@@ -31,7 +31,7 @@ The overlay lives at `/chat/<channel>` and nowhere else; every path that is not 
 
 ### What streamers need
 
-Petal needs OBS 31 or newer. OBS 31 embeds Chromium 127; OBS 30 and older embed an older Chromium that the build does not target, so emote animations stand still there and other things may fail. The code contains no fallback for them.
+Petal needs OBS 31 or newer, which embeds Chromium 127, the version the build targets.
 
 ## One-time setup
 

@@ -66,7 +66,7 @@ The overlay reconnects on its own. Every connection it holds, to Twitch chat and
 
 ### Is Petal a replacement for ChatIS?
 
-Petal is a fork of ChatIS by IS2511, rebuilt and hosted by shiftbloom studio. If you used ChatIS, make a new overlay link here and swap it into your browser source. Links made with ChatIS do not carry over. See [ChatIS on GitHub](https://github.com/IS2511/ChatIS).
+Petal is a fork of ChatIS by IS2511, rebuilt and hosted by shiftbloom studio. If you used ChatIS, make a new overlay link here and swap it into your browser source. See [ChatIS on GitHub](https://github.com/IS2511/ChatIS).
 
 ### Does Petal track me or my viewers?
 

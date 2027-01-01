@@ -73,8 +73,7 @@ from the default:
 https://petal.shiftbloom.studio/chat/yourchannel
 ```
 
-Petal needs OBS 31 or newer. OBS 31 embeds Chromium 127; OBS 30 and older embed an older Chromium
-that the build does not target, so emote animations stand still there and other things may fail.
+Petal needs OBS 31 or newer, which embeds Chromium 127.
 
 Overlay links live in OBS scenes, so Petal keeps them working.
 
@@ -165,9 +164,9 @@ The overlay reconnects on its own. Every connection it holds, to the chat and to
 services, is re-established without a reload. If Petal's relay cannot be reached, the overlay
 reads the chat from Twitch itself.
 
-**Can I change the size, font or colors?**
-Size and font, yes, and also the outline, the shadow, the size of emotes and what chat shows:
-see [Overlay options](#overlay-options). There is no option for colors.
+**Can I change the size or font?**
+Yes, and also the outline, the shadow, the size of emotes and what chat shows:
+see [Overlay options](#overlay-options).
 
 **Does Petal track me or my viewers?**
 No. Petal has no accounts, sets no cookies and runs no analytics of visitors or advertising. Chat
@@ -177,7 +176,7 @@ that passes through Petal's relay is written to a log that is deleted after 7 da
 **Is Petal a replacement for ChatIS?**
 Petal is a fork of [ChatIS](https://github.com/IS2511/ChatIS) by IS2511, rebuilt and hosted by
 shiftbloom studio. If you used ChatIS, make a new overlay link on the start page and swap it into
-your browser source. Links made with ChatIS do not carry over.
+your browser source.
 
 The start page answers more of these, and
 [petal.shiftbloom.studio/llms-full.txt](https://petal.shiftbloom.studio/llms-full.txt) has all of

@@ -8,8 +8,7 @@ type SevenTVNamepaintProps = ParentProps<{
     style?: JSX.CSSProperties;
 }>;
 
-// TODO: Fetch 7TV cosmetics for a user (by `login`) with `createResource`
-//   and derive the paint props from the result instead of passing them in.
+/** Draws a name in a 7TV paint. The caller passes the paint. */
 export default function SevenTVNamepaint(props: SevenTVNamepaintProps) {
     return (
         <span
