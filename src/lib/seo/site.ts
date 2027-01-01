@@ -183,7 +183,7 @@ export const questions: readonly Question[] = [
     },
     {
         question: "Is Petal a replacement for ChatIS?",
-        answer: "Petal is a fork of ChatIS by IS2511, rebuilt and hosted by shiftbloom studio. If you used ChatIS, make a new overlay link here and swap it into your browser source. Links made with ChatIS do not carry over.",
+        answer: "Petal is a fork of ChatIS by IS2511, rebuilt and hosted by shiftbloom studio. If you used ChatIS, make a new overlay link here and swap it into your browser source.",
         link: { label: "ChatIS on GitHub", href: origins.repository },
     },
     {

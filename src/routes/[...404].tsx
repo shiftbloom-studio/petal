@@ -34,7 +34,7 @@ export default function NotFound() {
                     Nothing grows here.
                 </Typography>
                 <Typography variant="subtitle1" component="p" sx={{ mt: 3 }}>
-                    This page doesn't exist, or it hasn't sprouted yet.
+                    This page doesn't exist.
                 </Typography>
                 <Typography variant="button" component="p" sx={{ mt: 5 }}>
                     <a class="seed-link" href="/">
