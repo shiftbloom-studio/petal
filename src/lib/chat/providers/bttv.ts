@@ -78,13 +78,7 @@ export async function fetchBTTVBadges(): Promise<Map<string, Badge>> {
 
 /** BTTV Pro username effects. `glow` and `flare` tint the chat color; the rest are textures. */
 export type BTTVUsernameEffect =
-    | "glow"
-    | "flare"
-    | "iridescence"
-    | "supernova"
-    | "midas"
-    | "glacier"
-    | "intergalactic";
+    "glow" | "flare" | "iridescence" | "supernova" | "midas" | "glacier" | "intergalactic";
 
 export interface BTTVUser {
     twitchId: string;
