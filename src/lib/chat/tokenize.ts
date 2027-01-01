@@ -27,10 +27,7 @@ export interface GifPart {
 }
 
 export type MessagePart =
-    | { type: "text"; text: string }
-    | { type: "mention"; text: string }
-    | GifPart
-    | EmotePart;
+    { type: "text"; text: string } | { type: "mention"; text: string } | GifPart | EmotePart;
 
 export type EmoteLookup = (name: string) => Emote | undefined;
 
